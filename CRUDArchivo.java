@@ -1,0 +1,78 @@
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class CRUDArchivo {
+    private static final String ARCHIVO = "usuarios.txt";
+
+    // CREATE
+    public static void crearUsuario(Usuario usuario) 
+throws IOException {
+    FileWriter fw = new FileWriter("usuarios.txt", true);
+    BufferedWriter bw = new BufferedWriter(fw);
+    bw.write(usuario.toString());
+    bw.newLine();
+    bw.close();
+}
+
+public static List<usuario> leerUsuarios() 
+throws IOException {
+    List<usuario> lista = new ArrayList<>();
+    Scanner sc = new Scanner(new File("usuarios.txt"));
+
+    while (sc.hasNextLine()) {
+        String[] datos = sc.nextLine().split(",");
+        lista.add(new Usuario(
+            Integer.parseInt(datos[0]),
+            datos[1],
+            datos[2]));
+    }
+    sc.close();
+    return lista;
+}
+      </usuario></usuario>
+
+      public static void actualizarUsuario(int id, 
+String nuevoNombre, String nuevoEmail) 
+throws IOException {
+
+    List<usuario> lista = leerUsuarios();
+    BufferedWriter bw = 
+        new BufferedWriter(new FileWriter("usuarios.txt"));
+
+    for (Usuario u : lista) {
+        if (u.getId() == id) {
+            u.setNombre(nuevoNombre);
+            u.setEmail(nuevoEmail);
+        }
+        bw.write(u.toString());
+        bw.newLine();
+    }
+    bw.close();
+}
+      </usuario>
+
+      public static void eliminarUsuario(int id) 
+throws IOException {
+
+    List<usuario> lista = leerUsuarios();
+    BufferedWriter bw = 
+        new BufferedWriter(new FileWriter("usuarios.txt"));
+
+    for (Usuario u : lista) {
+        if (u.getId() != id) {
+            bw.write(u.toString());
+            bw.newLine();
+        }
+    }
+    bw.close();
+}
+      </usuario>
+
+
+ 
+}
